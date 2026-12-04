@@ -1,0 +1,16 @@
+services:
+  postgres-clientes:
+    image: postgres:16-alpine
+    container_name: pg-clientes
+    environment: {POSTGRES_DB: clientes_db, POSTGRES_USER: devsu, POSTGRES_PASSWORD: devsu123}
+    ports: ["5433:5432"]
+    volumes: [pg-clientes:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U devsu -d clientes_db"], interval: 5s, timeout: 5s, retries: 10}
+  postgres-cuentas:
+    image: postgres:16-alpine
+    container_name: pg-cuentas
+    environment: {POSTGRES_DB: cuentas_db, POSTGRES_USER: devsu, POSTGRES_PASSWORD: devsu123}
+    ports: ["5434:5432"]
+    volumes: [pg-cuentas:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U devsu -d cuentas_db"], interval: 5s, timeout: 5s, retries: 10}
+volumes: {pg-clientes: {}, pg-cuentas: {}}

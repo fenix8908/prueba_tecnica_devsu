@@ -1,3 +1,14 @@
+server:
+  port: 8081
 spring:
-  application:
-    name: ms-clientes
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/clientes_db}
+    username: ${SPRING_DATASOURCE_USERNAME:devsu}
+    password: ${SPRING_DATASOURCE_PASSWORD:devsu123}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
