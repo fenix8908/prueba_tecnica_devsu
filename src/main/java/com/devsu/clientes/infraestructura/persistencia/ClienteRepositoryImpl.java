@@ -29,5 +29,20 @@ public class ClienteRepositoryImpl implements ClienteDominioRepository {
         return repositorioJpa.existePorIdentificacion(identificacion);
     }
 
+    @Override
+    public Optional<Cliente> buscarPorId(Long identificador) {
+        return repositorioJpa.findById(identificador);
+    }
+
+    @Override
+    public Optional<Cliente> buscarPorIdentificadorCliente(String identificadorCliente) {
+        return repositorioJpa.buscarPorIdentificadorCliente(identificadorCliente);
+    }
+
+    @Override
+    public void eliminarPorId(Long identificador) {
+        repositorioJpa.deleteById(identificador);
+    }
+
 
 }

@@ -1,12 +1,16 @@
 package com.devsu.clientes.aplicacion;
 
+import com.devsu.clientes.aplicacion.excepciones.ClienteNoEncontradoException;
+import com.devsu.clientes.aplicacion.excepciones.IdentificacionDuplicadaException;
 import com.devsu.clientes.dominio.Cliente;
 import com.devsu.clientes.dominio.ClienteDominioRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 @Service
@@ -15,15 +19,82 @@ import java.util.UUID;
 public class ClienteService {
 
     private final ClienteDominioRepository repositorio;
-    private BCryptPasswordEncoder cifradorContrasenas = new BCryptPasswordEncoder();
+    private final PasswordEncoder cifradorContrasenas;
 
     public Cliente crearCliente(Cliente cliente) {
-        if (repositorio.existePorIdentificacion(cliente.getIdentificacion()))
-            throw new IllegalArgumentException("La identificación ya esta registrada");
+        validarIdentificacionDisponible(cliente.getIdentificacion());
         cliente.setIdentificadorCliente(UUID.randomUUID().toString());
         cliente.setContrasena(cifradorContrasenas.encode(cliente.getContrasena()));
-        cliente.setEstado(true);
-        Cliente clienteGuardado = repositorio.guardar(cliente);
-        return clienteGuardado;
+        if (cliente.getEstado() == null) {
+            cliente.setEstado(true);
+        }
+        return repositorio.guardar(cliente);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Cliente> listarTodos() {
+        return repositorio.buscarTodos();
+    }
+
+    @Transactional(readOnly = true)
+    public Cliente buscarPorClienteId(Long clienteId) {
+        return obtenerExistente(clienteId);
+    }
+
+    /**
+     * Reemplazo completo (PUT): todos los datos editables se sobrescriben con los recibidos.
+     */
+    public Cliente actualizar(Long clienteId, Cliente datosNuevos) {
+        Cliente existente = obtenerExistente(clienteId);
+        if (!existente.getIdentificacion().equals(datosNuevos.getIdentificacion())) {
+            validarIdentificacionDisponible(datosNuevos.getIdentificacion());
+        }
+        existente.setNombre(datosNuevos.getNombre());
+        existente.setGenero(datosNuevos.getGenero());
+        existente.setEdad(datosNuevos.getEdad());
+        existente.setIdentificacion(datosNuevos.getIdentificacion());
+        existente.setDireccion(datosNuevos.getDireccion());
+        existente.setTelefono(datosNuevos.getTelefono());
+        existente.setContrasena(cifradorContrasenas.encode(datosNuevos.getContrasena()));
+        existente.setEstado(datosNuevos.getEstado() == null || datosNuevos.getEstado());
+        return repositorio.guardar(existente);
+    }
+
+    /**
+     * Actualización parcial (PATCH): solo se modifican los campos que llegan con valor.
+     */
+    public Cliente actualizarParcialmente(Long clienteId, Cliente cambios) {
+        Cliente existente = obtenerExistente(clienteId);
+        if (cambios.getIdentificacion() != null
+                && !Objects.equals(existente.getIdentificacion(), cambios.getIdentificacion())) {
+            validarIdentificacionDisponible(cambios.getIdentificacion());
+        }
+        if (cambios.getNombre() != null) existente.setNombre(cambios.getNombre());
+        if (cambios.getGenero() != null) existente.setGenero(cambios.getGenero());
+        if (cambios.getEdad() != null) existente.setEdad(cambios.getEdad());
+        if (cambios.getIdentificacion() != null) existente.setIdentificacion(cambios.getIdentificacion());
+        if (cambios.getDireccion() != null) existente.setDireccion(cambios.getDireccion());
+        if (cambios.getTelefono() != null) existente.setTelefono(cambios.getTelefono());
+        if (cambios.getEstado() != null) existente.setEstado(cambios.getEstado());
+        if (cambios.getContrasena() != null) {
+            existente.setContrasena(cifradorContrasenas.encode(cambios.getContrasena()));
+        }
+        return repositorio.guardar(existente);
+    }
+
+    public void eliminar(Long clienteId) {
+        Cliente existente = obtenerExistente(clienteId);
+        repositorio.eliminarPorId(existente.getIdentificador());
+    }
+
+    private Cliente obtenerExistente(Long clienteId) {
+        return repositorio.buscarPorId(clienteId)
+                .orElseThrow(() -> new ClienteNoEncontradoException(clienteId));
+    }
+
+    private void validarIdentificacionDisponible(String identificacion) {
+        if (repositorio.existePorIdentificacion(identificacion)) {
+            throw new IdentificacionDuplicadaException(identificacion);
+        }
     }
 }
