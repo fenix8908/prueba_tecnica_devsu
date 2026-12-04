@@ -1,0 +1,13 @@
+package com.devsu.clientes.infraestructura.persistencia;
+
+
+import com.devsu.clientes.dominio.Cliente;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface ClienteJpaRepository extends JpaRepository<Cliente, Long> {
+
+
+}
