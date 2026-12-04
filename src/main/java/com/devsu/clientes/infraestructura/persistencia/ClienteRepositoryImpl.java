@@ -1,7 +1,7 @@
 package com.devsu.clientes.infraestructura.persistencia;
 
 import com.devsu.clientes.dominio.Cliente;
-import com.devsu.clientes.dominio.ClienteRepository;
+import com.devsu.clientes.dominio.ClienteDominioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -10,7 +10,7 @@ import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public class ClienteRepositoryImpl implements ClienteRepository {
+public class ClienteRepositoryImpl implements ClienteDominioRepository {
 
     private final ClienteJpaRepository repositorioJpa;
 
@@ -20,13 +20,13 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     }
 
     @Override
-    public Optional<Cliente> buscarPorId(Long identificador) {
-        return repositorioJpa.findById(identificador);
+    public List<Cliente> buscarTodos() {
+        return repositorioJpa.findAll();
     }
 
     @Override
-    public List<Cliente> buscarTodos() {
-        return repositorioJpa.findAll();
+    public boolean existePorIdentificacion(String identificacion) {
+        return repositorioJpa.existePorIdentificacion(identificacion);
     }
 
 
