@@ -12,3 +12,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    username: ${SPRING_RABBITMQ_USERNAME:devsu}
+    password: ${SPRING_RABBITMQ_PASSWORD:devsu123}

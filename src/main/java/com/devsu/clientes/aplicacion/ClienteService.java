@@ -4,6 +4,7 @@ import com.devsu.clientes.aplicacion.excepciones.ClienteNoEncontradoException;
 import com.devsu.clientes.aplicacion.excepciones.IdentificacionDuplicadaException;
 import com.devsu.clientes.dominio.Cliente;
 import com.devsu.clientes.dominio.ClienteDominioRepository;
+import com.devsu.clientes.dominio.ClienteEventoPublicador;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,7 @@ public class ClienteService {
 
     private final ClienteDominioRepository repositorio;
     private final PasswordEncoder cifradorContrasenas;
+    private final ClienteEventoPublicador publicadorEventos;
 
     public Cliente crearCliente(Cliente cliente) {
         validarIdentificacionDisponible(cliente.getIdentificacion());
@@ -28,7 +30,9 @@ public class ClienteService {
         if (cliente.getEstado() == null) {
             cliente.setEstado(true);
         }
-        return repositorio.guardar(cliente);
+        Cliente clienteGuardado = repositorio.guardar(cliente);
+        publicadorEventos.publicar(ClienteEventoPublicador.CLIENTE_CREADO, clienteGuardado);
+        return clienteGuardado;
     }
 
     @Transactional(readOnly = true)
@@ -57,7 +61,9 @@ public class ClienteService {
         existente.setTelefono(datosNuevos.getTelefono());
         existente.setContrasena(cifradorContrasenas.encode(datosNuevos.getContrasena()));
         existente.setEstado(datosNuevos.getEstado() == null || datosNuevos.getEstado());
-        return repositorio.guardar(existente);
+        Cliente clienteActualizado = repositorio.guardar(existente);
+        publicadorEventos.publicar(ClienteEventoPublicador.CLIENTE_ACTUALIZADO, clienteActualizado);
+        return clienteActualizado;
     }
 
     /**
@@ -79,12 +85,15 @@ public class ClienteService {
         if (cambios.getContrasena() != null) {
             existente.setContrasena(cifradorContrasenas.encode(cambios.getContrasena()));
         }
-        return repositorio.guardar(existente);
+        Cliente clienteActualizado = repositorio.guardar(existente);
+        publicadorEventos.publicar(ClienteEventoPublicador.CLIENTE_ACTUALIZADO, clienteActualizado);
+        return clienteActualizado;
     }
 
     public void eliminar(Long clienteId) {
         Cliente existente = obtenerExistente(clienteId);
         repositorio.eliminarPorId(existente.getIdentificador());
+        publicadorEventos.publicar(ClienteEventoPublicador.CLIENTE_ELIMINADO, existente);
     }
 
     private Cliente obtenerExistente(Long clienteId) {
