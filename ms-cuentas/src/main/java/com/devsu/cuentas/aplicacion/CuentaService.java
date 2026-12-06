@@ -1,7 +1,11 @@
 package com.devsu.cuentas.aplicacion;
 
+import com.devsu.cuentas.aplicacion.excepciones.ClienteInactivoException;
+import com.devsu.cuentas.aplicacion.excepciones.ClienteNoEncontradoException;
 import com.devsu.cuentas.aplicacion.excepciones.CuentaNoEncontradaException;
 import com.devsu.cuentas.aplicacion.excepciones.NumeroCuentaDuplicadoException;
+import com.devsu.cuentas.dominio.Cliente;
+import com.devsu.cuentas.dominio.ClienteDominioRepository;
 import com.devsu.cuentas.dominio.Cuenta;
 import com.devsu.cuentas.dominio.CuentaDominioRepository;
 import lombok.RequiredArgsConstructor;
@@ -17,8 +21,10 @@ import java.util.Objects;
 public class CuentaService {
 
     private final CuentaDominioRepository repositorio;
+    private final ClienteDominioRepository repositorioClientes;
 
     public Cuenta crearCuenta(Cuenta cuenta) {
+        validarClienteActivo(cuenta.getIdentificadorCliente());
         validarNumeroCuentaDisponible(cuenta.getNumeroCuenta());
         cuenta.setSaldoDisponible(cuenta.getSaldoInicial());
         if (cuenta.getEstado() == null) {
@@ -42,6 +48,9 @@ public class CuentaService {
         if (!existente.getNumeroCuenta().equals(datosNuevos.getNumeroCuenta())) {
             validarNumeroCuentaDisponible(datosNuevos.getNumeroCuenta());
         }
+        if (!existente.getIdentificadorCliente().equals(datosNuevos.getIdentificadorCliente())) {
+            validarClienteActivo(datosNuevos.getIdentificadorCliente());
+        }
         existente.setNumeroCuenta(datosNuevos.getNumeroCuenta());
         existente.setTipoCuenta(datosNuevos.getTipoCuenta());
         existente.setIdentificadorCliente(datosNuevos.getIdentificadorCliente());
@@ -54,6 +63,10 @@ public class CuentaService {
         if (cambios.getNumeroCuenta() != null
                 && !Objects.equals(existente.getNumeroCuenta(), cambios.getNumeroCuenta())) {
             validarNumeroCuentaDisponible(cambios.getNumeroCuenta());
+        }
+        if (cambios.getIdentificadorCliente() != null
+                && !Objects.equals(existente.getIdentificadorCliente(), cambios.getIdentificadorCliente())) {
+            validarClienteActivo(cambios.getIdentificadorCliente());
         }
         if (cambios.getNumeroCuenta() != null) existente.setNumeroCuenta(cambios.getNumeroCuenta());
         if (cambios.getTipoCuenta() != null) existente.setTipoCuenta(cambios.getTipoCuenta());
@@ -70,6 +83,14 @@ public class CuentaService {
     private void validarNumeroCuentaDisponible(String numeroCuenta) {
         if (repositorio.existePorNumeroCuenta(numeroCuenta)) {
             throw new NumeroCuentaDuplicadoException(numeroCuenta);
+        }
+    }
+
+    private void validarClienteActivo(String clienteId) {
+        Cliente cliente = repositorioClientes.buscarPorIdentificadorCliente(clienteId)
+                .orElseThrow(() -> new ClienteNoEncontradoException(clienteId));
+        if (!cliente.puedeOperar()) {
+            throw new ClienteInactivoException(clienteId);
         }
     }
 }

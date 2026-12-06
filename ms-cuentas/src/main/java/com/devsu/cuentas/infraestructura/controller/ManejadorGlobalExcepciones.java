@@ -1,5 +1,7 @@
 package com.devsu.cuentas.infraestructura.controller;
 
+import com.devsu.cuentas.aplicacion.excepciones.ClienteInactivoException;
+import com.devsu.cuentas.aplicacion.excepciones.ClienteNoEncontradoException;
 import com.devsu.cuentas.aplicacion.excepciones.CuentaInactivaException;
 import com.devsu.cuentas.aplicacion.excepciones.CuentaNoEncontradaException;
 import com.devsu.cuentas.aplicacion.excepciones.MovimientoNoEncontradoException;
@@ -49,6 +51,20 @@ public class ManejadorGlobalExcepciones {
     public ProblemDetail manejarCuentaInactiva(CuentaInactivaException excepcion) {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, excepcion.getMessage());
         problema.setTitle("Cuenta inactiva");
+        return problema;
+    }
+
+    @ExceptionHandler(ClienteNoEncontradoException.class)
+    public ProblemDetail manejarClienteNoEncontrado(ClienteNoEncontradoException excepcion) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, excepcion.getMessage());
+        problema.setTitle("Cliente no encontrado");
+        return problema;
+    }
+
+    @ExceptionHandler(ClienteInactivoException.class)
+    public ProblemDetail manejarClienteInactivo(ClienteInactivoException excepcion) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, excepcion.getMessage());
+        problema.setTitle("Cliente inactivo");
         return problema;
     }
 
