@@ -18,3 +18,6 @@ spring:
     host: ${SPRING_RABBITMQ_HOST:localhost}
     username: ${SPRING_RABBITMQ_USERNAME:devsu}
     password: ${SPRING_RABBITMQ_PASSWORD:devsu123}
+    listener:
+      simple:
+        default-requeue-rejected: false
