@@ -5,6 +5,7 @@ import com.devsu.cuentas.dominio.MovimientoDominioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,6 +28,16 @@ public class MovimientoRepositoryImpl implements MovimientoDominioRepository {
     @Override
     public Optional<Movimiento> buscarPorId(Long identificador) {
         return repositorioJpa.findById(identificador);
+    }
+
+    @Override
+    public Optional<Movimiento> buscarUltimoPorCuenta(Long cuentaId) {
+        return repositorioJpa.buscarUltimoPorCuenta(cuentaId);
+    }
+
+    @Override
+    public List<Movimiento> buscarPorCuentaEntreFechas(Long cuentaId, LocalDateTime desde, LocalDateTime hasta) {
+        return repositorioJpa.buscarPorCuentaEntreFechas(cuentaId, desde, hasta);
     }
 
 }

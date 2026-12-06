@@ -1,6 +1,7 @@
 package com.devsu.cuentas.infraestructura.controller;
 
 import com.devsu.cuentas.aplicacion.MovimientoService;
+import com.devsu.cuentas.infraestructura.request.MovimientoActualizacionRequest;
 import com.devsu.cuentas.infraestructura.request.MovimientoRequest;
 import com.devsu.cuentas.infraestructura.response.MovimientoResponse;
 import jakarta.validation.Valid;
@@ -42,5 +43,12 @@ public class MovimientoController {
     public ResponseEntity<MovimientoResponse> obtener(@PathVariable Long movimientoId) {
         return ResponseEntity.ok(MovimientoResponse.desdeDominio(
                 servicioMovimientos.buscarPorMovimientoId(movimientoId)));
+    }
+
+    @PutMapping("/{movimientoId}")
+    public ResponseEntity<MovimientoResponse> actualizar(@PathVariable Long movimientoId,
+                                                         @Valid @RequestBody MovimientoActualizacionRequest solicitud) {
+        return ResponseEntity.ok(MovimientoResponse.desdeDominio(
+                servicioMovimientos.actualizarMovimiento(movimientoId, solicitud.valor())));
     }
 }

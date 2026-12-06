@@ -4,8 +4,10 @@ import com.devsu.cuentas.aplicacion.excepciones.ClienteInactivoException;
 import com.devsu.cuentas.aplicacion.excepciones.ClienteNoEncontradoException;
 import com.devsu.cuentas.aplicacion.excepciones.CuentaInactivaException;
 import com.devsu.cuentas.aplicacion.excepciones.CuentaNoEncontradaException;
+import com.devsu.cuentas.aplicacion.excepciones.MovimientoNoEditableException;
 import com.devsu.cuentas.aplicacion.excepciones.MovimientoNoEncontradoException;
 import com.devsu.cuentas.aplicacion.excepciones.NumeroCuentaDuplicadoException;
+import com.devsu.cuentas.aplicacion.excepciones.RangoFechasInvalidoException;
 import com.devsu.cuentas.aplicacion.excepciones.SaldoNoDisponibleException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -40,6 +42,13 @@ public class ManejadorGlobalExcepciones {
         return problema;
     }
 
+    @ExceptionHandler(MovimientoNoEditableException.class)
+    public ProblemDetail manejarMovimientoNoEditable(MovimientoNoEditableException excepcion) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, excepcion.getMessage());
+        problema.setTitle("Movimiento no editable");
+        return problema;
+    }
+
     @ExceptionHandler(SaldoNoDisponibleException.class)
     public ProblemDetail manejarSaldoNoDisponible(SaldoNoDisponibleException excepcion) {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, excepcion.getMessage());
@@ -65,6 +74,13 @@ public class ManejadorGlobalExcepciones {
     public ProblemDetail manejarClienteInactivo(ClienteInactivoException excepcion) {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, excepcion.getMessage());
         problema.setTitle("Cliente inactivo");
+        return problema;
+    }
+
+    @ExceptionHandler(RangoFechasInvalidoException.class)
+    public ProblemDetail manejarRangoFechasInvalido(RangoFechasInvalidoException excepcion) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, excepcion.getMessage());
+        problema.setTitle("Rango de fechas inválido");
         return problema;
     }
 
