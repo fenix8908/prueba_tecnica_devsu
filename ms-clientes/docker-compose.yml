@@ -19,4 +19,32 @@ services:
     environment: { RABBITMQ_DEFAULT_USER: devsu, RABBITMQ_DEFAULT_PASS: devsu123 }
     ports: [ "5672:5672","15672:15672" ]
     healthcheck: { test: [ "CMD","rabbitmq-diagnostics","-q","ping" ], interval: 10s, timeout: 5s, retries: 10 }
+  ms-clientes:
+    build: .
+    container_name: ms-clientes
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-clientes:5432/clientes_db
+      SPRING_DATASOURCE_USERNAME: devsu
+      SPRING_DATASOURCE_PASSWORD: devsu123
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: devsu
+      SPRING_RABBITMQ_PASSWORD: devsu123
+    ports: ["8081:8081"]
+    depends_on:
+      postgres-clientes: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+  ms-cuentas:
+    build: ../ms-cuentas
+    container_name: ms-cuentas
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-cuentas:5432/cuentas_db
+      SPRING_DATASOURCE_USERNAME: devsu
+      SPRING_DATASOURCE_PASSWORD: devsu123
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: devsu
+      SPRING_RABBITMQ_PASSWORD: devsu123
+    ports: ["8082:8082"]
+    depends_on:
+      postgres-cuentas: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
 volumes: {pg-clientes: {}, pg-cuentas: {}}
