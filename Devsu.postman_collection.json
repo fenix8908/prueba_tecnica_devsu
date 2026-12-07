@@ -1,0 +1,389 @@
+{
+  "info": {
+    "_postman_id": "f66acf63-3d3e-4aa4-8cf4-896685993baa",
+    "name": "Devsu",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "10275432"
+  },
+  "item": [
+    {
+      "name": "Crear cliente",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nombre\":\"Santiago Gutierrez\",\r\n    \"genero\":\"M\",\r\n    \"edad\":23,\r\n    \"identificacion\":\"223344\",\r\n    \"direccion\":\"calle falsa 123\",\r\n    \"telefono\":\"2388977\",\r\n    \"contrasena\":\"1234\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/clientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "clientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear cuenta",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"numeroCuenta\":\"225487\",\r\n    \"tipoCuenta\":\"AHORROS\",\r\n    \"saldoInicial\":1000000,\r\n    \"estado\":true,\r\n    \"clienteId\":\"de12b283-3b5c-4a88-a6a4-8f681b03b84a\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/cuentas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "cuentas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "registrarMovimiento",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"cuentaId\":1,\"tipoMovimiento\":\"RETIRO\",\"valor\":100}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/movimientos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "movimientos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reporte",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/reportes?clienteId=<clienteId>&fechaInicio=2026-01-01&fechaFin=2026-12-31",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "reportes"
+          ],
+          "query": [
+            {
+              "key": "clienteId",
+              "value": "<clienteId>"
+            },
+            {
+              "key": "fechaInicio",
+              "value": "2026-01-01"
+            },
+            {
+              "key": "fechaFin",
+              "value": "2026-12-31"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listarClientes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/clientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "clientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "BuscarClientePorId",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/clientes/4",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "clientes",
+            "4"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "actualizarCliente",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nombre\":\"LUCI EDITADA\",\r\n    \"genero\":\"F\",\r\n    \"edad\":12,\r\n    \"identificacion\":\"1025769\",\r\n    \"direccion\":\"calle falsa 123\",\r\n    \"telefono\":\"2161794\",\r\n    \"contrasena\":\"1234\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/clientes/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "clientes",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "actualizarClienteParcial",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"telefono\": \"0999999999\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/clientes/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "clientes",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "eliminarCliente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/clientes/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "clientes",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "todasLasCuentas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/cuentas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "cuentas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cuentaPorId",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/cuentas/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "cuentas",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "editarCuenta",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"numeroCuenta\":\"454545455\",\r\n    \"tipoCuenta\":\"CORRIENTE\",\r\n    \"saldoInicial\":1000000,\r\n    \"estado\":false,\r\n    \"clienteId\":\"de12b283-3b5c-4a88-a6a4-8f681b03b84a\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/cuentas/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "cuentas",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "editarCuentaParcial",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"numeroCuenta\":\"666666\",\r\n    \"tipoCuenta\":\"AHORROS\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/cuentas/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "cuentas",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "todosLosMovimientos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/movimientos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "movimientos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "generarReporteCuentas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/reportes?fecha=2026-12-31,2026-12-01&cliente=de12b283-3b5c-4a88-a6a4-8f681b03b84a",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "reportes"
+          ],
+          "query": [
+            {
+              "key": "fecha",
+              "value": "2026-12-31,2026-12-01"
+            },
+            {
+              "key": "cliente",
+              "value": "de12b283-3b5c-4a88-a6a4-8f681b03b84a"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

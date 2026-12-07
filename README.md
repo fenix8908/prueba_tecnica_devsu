@@ -2,6 +2,13 @@
 
 Solución con dos microservicios en Spring Boot que se comunican de forma asíncrona con RabbitMQ.
 
+Repositorio: https://github.com/fenix8908/prueba_tecnica_devsu.git
+
+```bash
+git clone https://github.com/fenix8908/prueba_tecnica_devsu.git
+cd prueba_tecnica_devsu
+```
+
 | Microservicio | Puerto | Base de datos | Responsabilidad |
 |---|---|---|---|
 | `ms-clientes` | 8081 | `clientes_db` (PostgreSQL, puerto 5433) | CRUD de clientes y publicación de eventos |
